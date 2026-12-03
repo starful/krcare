@@ -665,6 +665,13 @@ def _clinic_schema_jsonld(post, canonical_url, image_abs):
     website = str(post.get('website') or '').strip()
     if website:
         data["sameAs"] = [website]
+    rating = post.get('rating')
+    if rating:
+        aggregate_rating = {"@type": "AggregateRating", "ratingValue": rating}
+        review_count = post.get('review_count')
+        if review_count:
+            aggregate_rating["reviewCount"] = review_count
+        data["aggregateRating"] = aggregate_rating
     return data
 
 # Initial startup load
