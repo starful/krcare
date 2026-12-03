@@ -154,7 +154,16 @@
                 {% endfor %}
             </div>
             {% endif %}
-            <h1 class="detail-title">{{ post.title }}</h1>
+            <div class="detail-title-row">
+                <h1 class="detail-title">{{ post.title }}</h1>
+                {% if post.trust_badges %}
+                <div class="detail-trust-badges" aria-label="Trust badges">
+                    {% for badge in post.trust_badges %}
+                    <span class="detail-trust-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>{{ badge }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
             {% if post.summary %}
             <p class="detail-lede">{{ post.summary }}</p>
             {% endif %}
@@ -248,7 +257,16 @@
             </dl>
         </section>
 
+        {% set gallery_photos = post.photos if post.photos else [] %}
+        {% if gallery_photos and gallery_photos|length >= 2 %}
+        <div class="detail-photo-grid" data-count="{{ gallery_photos[:5]|length }}">
+            {% for photo in gallery_photos[:5] %}
+            <img src="{{ photo }}" alt="{{ post.title }} photo {{ loop.index }}" class="detail-photo-grid-img" loading="{{ 'eager' if loop.first else 'lazy' }}">
+            {% endfor %}
+        </div>
+        {% else %}
         <img src="{{ post.thumbnail }}" alt="{{ post.title }} in {{ post.address }}" class="detail-img">
+        {% endif %}
 
         {% if site.rakuten_travel_url or site.rakuten_esim_url or show_agoda_cta %}
         <aside class="booking-box booking-box--prominent" role="complementary" aria-label="Travel prep">
