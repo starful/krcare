@@ -15,19 +15,17 @@ image_prompt: ""
 content_id: "3364622"
 source: "MdclTursmService"
 ---
-
 ## Overview
 
-Busan Wooridul Spine Hospital (부산우리들병원)為韓國觀光公社醫療觀光 OpenAPI 收錄資訊。請直接向診所確認語言、時間與預約。
+Busan Wooridul Spine Hospital is listed in the Korea Tourism Organization's Medical Tourism OpenAPI. Please contact the hospital directly to confirm language support, hours, and appointment details.
 
 ## Listed details
 
-- **電話:** 請向診所確認
-- **地址:** 1523 Jungang-daero, Dongnae-gu, Busan (47710)
-- **Website:** 請向診所確認
-- **來源:** 韓國觀光公社醫療觀光 OpenAPI (MdclTursmService)
+- **Phone:** Please check with the hospital
+- **Address:** 1523 Jungang-daero, Dongnae-gu, Busan (47710)
+- **Website:** Please check with the hospital
+- **Source:** Korea Tourism Organization Medical Tourism OpenAPI (MdclTursmService)
 
 ## Before you book
 
-我們不保證超出公開資訊的價格、療效或資格。請直接向診所確認語言、時間與預約規則。
-
+We cannot guarantee pricing, treatment outcomes, or eligibility beyond what is publicly listed. Please contact the hospital directly to confirm language support, hours, and booking policies.
