@@ -548,6 +548,28 @@ header {
    7. Detail Page
    ========================================= */
 .detail-container { max-width: 800px; margin: 40px auto; padding: 0 20px 60px; }
+.detail-hero-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px; margin: 20px 0 20px;
+    padding: 16px 18px;
+    background: #fff; border: 1px solid #e2eeeb;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 42, 50, 0.05);
+}
+.detail-hero-fact {
+    display: flex; flex-direction: column; gap: 4px;
+}
+.detail-hero-fact-icon { color: var(--accent-color); font-size: 0.95rem; }
+.detail-hero-fact-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+    text-transform: uppercase; color: #6b7f86;
+}
+.detail-hero-fact-value {
+    font-size: 0.95rem; font-weight: 700; color: var(--primary-color);
+    line-height: 1.4; word-break: break-word;
+}
+.detail-hero-fact-value a { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+.detail-hero-fact-value.is-empty { color: #8a9aa1; font-style: italic; font-weight: 500; }
 .detail-header { margin-bottom: 20px; }
 .detail-cats {
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
@@ -878,6 +900,7 @@ header {
 
 @media (max-width: 640px) {
     .detail-title { font-size: 1.55rem; }
+    .detail-hero-facts { grid-template-columns: repeat(2, 1fr); }
     .detail-photo-grid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
     .detail-top-bar { flex-direction: column; align-items: stretch; }
     .detail-verified-badge { justify-content: center; }

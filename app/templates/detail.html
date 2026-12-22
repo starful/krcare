@@ -89,6 +89,9 @@
       {% set lbl_back = '地図に戻る' %}
       {% set lbl_verified = 'KR Careが確認済みの掲載情報' %}
       {% set lbl_lang_switch = '言語を切り替え' %}
+      {% set lbl_hero_procedure = '施術' %}
+      {% set lbl_hero_price = '価格帯' %}
+      {% set lbl_hero_location = 'エリア' %}
     {% elif lang == 'zh' %}
       {% set lbl_site = '官方网站' %}
       {% set lbl_call = '拨打电话' %}
@@ -107,6 +110,9 @@
       {% set lbl_back = '返回地图' %}
       {% set lbl_verified = 'KR Care 已核实的信息' %}
       {% set lbl_lang_switch = '切换语言' %}
+      {% set lbl_hero_procedure = '项目' %}
+      {% set lbl_hero_price = '价格区间' %}
+      {% set lbl_hero_location = '地区' %}
     {% elif lang == 'zh_tw' %}
       {% set lbl_site = '官方網站' %}
       {% set lbl_call = '撥打電話' %}
@@ -125,6 +131,9 @@
       {% set lbl_back = '返回地圖' %}
       {% set lbl_verified = 'KR Care 已核實的資訊' %}
       {% set lbl_lang_switch = '切換語言' %}
+      {% set lbl_hero_procedure = '項目' %}
+      {% set lbl_hero_price = '價格區間' %}
+      {% set lbl_hero_location = '地區' %}
     {% else %}
       {% set lbl_site = 'Official website' %}
       {% set lbl_call = 'Call' %}
@@ -143,9 +152,38 @@
       {% set lbl_back = 'Back to map' %}
       {% set lbl_verified = 'Listing checked by KR Care' %}
       {% set lbl_lang_switch = 'Switch language' %}
+      {% set lbl_hero_procedure = 'Procedure' %}
+      {% set lbl_hero_price = 'Price range' %}
+      {% set lbl_hero_location = 'Location' %}
     {% endif %}
 
     <article class="detail-container">
+        {% set hero_procedure = post.categories|join(' · ') if post.categories else post.title %}
+        <section class="detail-hero-facts" aria-label="{{ lbl_info }}">
+            <div class="detail-hero-fact">
+                <span class="detail-hero-fact-icon" aria-hidden="true"><i class="fa-solid fa-kit-medical"></i></span>
+                <span class="detail-hero-fact-label">{{ lbl_hero_procedure }}</span>
+                <span class="detail-hero-fact-value">{{ hero_procedure }}</span>
+            </div>
+            <div class="detail-hero-fact">
+                <span class="detail-hero-fact-icon" aria-hidden="true"><i class="fa-solid fa-won-sign"></i></span>
+                <span class="detail-hero-fact-label">{{ lbl_hero_price }}</span>
+                <span class="detail-hero-fact-value {% if not post.price_range %}is-empty{% endif %}">{{ post.price_range if post.price_range else lbl_na }}</span>
+            </div>
+            <div class="detail-hero-fact">
+                <span class="detail-hero-fact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <span class="detail-hero-fact-label">{{ lbl_hero_location }}</span>
+                <span class="detail-hero-fact-value {% if not post.address %}is-empty{% endif %}">{{ post.address if post.address else lbl_na }}</span>
+            </div>
+            <div class="detail-hero-fact">
+                <span class="detail-hero-fact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                <span class="detail-hero-fact-label">{{ lbl_phone }}</span>
+                <span class="detail-hero-fact-value {% if not tel %}is-empty{% endif %}">
+                    {% if tel %}<a href="tel:{{ tel_href }}">{{ tel }}</a>{% else %}{{ lbl_na }}{% endif %}
+                </span>
+            </div>
+        </section>
+
         <div class="detail-header">
             {% if post.categories %}
             <div class="detail-cats" aria-label="Categories">
