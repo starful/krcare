@@ -1049,7 +1049,11 @@ def _webp_bytes_cached(local_path, mtime):
     """mtime은 캐시 키일 뿐이며 파일 변경 시 자동 무효화를 위해 쓰인다."""
     try:
         from PIL import Image
-        img = Image.open(local_path).convert("RGB")
+        img = Image.open(local_path)
+        if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+            img = img.convert("RGBA")
+        else:
+            img = img.convert("RGB")
         buf = io.BytesIO()
         img.save(buf, format="WEBP", quality=80, method=6)
         return buf.getvalue()
