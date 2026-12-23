@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, render_template, abort, redirect, request, Response, send_from_directory
 from flask_compress import Compress
 import json, os, frontmatter, markdown, re, glob, hashlib, copy, urllib.parse, urllib.request, io
+from functools import lru_cache
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -1040,14 +1041,62 @@ def guide_social_card(base_id):
         **_og_image_context(base_id),
     )
 
+_WEBP_CONVERTIBLE_EXT = ('.jpg', '.jpeg', '.png')
+
+
+@lru_cache(maxsize=256)
+def _webp_bytes_cached(local_path, mtime):
+    """mtime은 캐시 키일 뿐이며 파일 변경 시 자동 무효화를 위해 쓰인다."""
+    try:
+        from PIL import Image
+        img = Image.open(local_path)
+        if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+            img = img.convert("RGBA")
+        else:
+            img = img.convert("RGB")
+        buf = io.BytesIO()
+        img.save(buf, format="WEBP", quality=80, method=6)
+        return buf.getvalue()
+    except Exception:
+        return None
+
+
+def _webp_for(local_path):
+    try:
+        mtime = os.path.getmtime(local_path)
+    except OSError:
+        return None
+    return _webp_bytes_cached(local_path, mtime)
+
+
 # Static assets / SEO
 @app.route('/static/images/<path:filename>')
 def serve_images(filename):
-    """로컬에 파일이 있으면 우선 사용, 없으면 GCS(ok-project-assets/krcare)."""
+    """로컬에 파일이 있으면 우선 사용, 없으면 GCS(ok-project-assets/krcare).
+
+    모바일 LCP 개선: 브라우저가 WebP를 지원하면(Accept 헤더) 요청 시점에
+    변환해 더 가벼운 이미지를 내려주고, 장기 캐싱 헤더를 붙인다.
+    """
     image_dir = os.path.join(STATIC_DIR, 'images')
     local_path = os.path.join(image_dir, filename)
     if os.path.exists(local_path):
-        return send_from_directory(image_dir, filename)
+        ext = os.path.splitext(filename)[1].lower()
+        accept = request.headers.get('Accept', '')
+        if ext in _WEBP_CONVERTIBLE_EXT and 'image/webp' in accept:
+            webp_data = _webp_for(local_path)
+            if webp_data:
+                return Response(
+                    webp_data,
+                    mimetype='image/webp',
+                    headers={
+                        'Cache-Control': 'public, max-age=604800',
+                        'Vary': 'Accept',
+                    },
+                )
+        response = send_from_directory(image_dir, filename)
+        response.headers['Cache-Control'] = 'public, max-age=604800'
+        response.headers['Vary'] = 'Accept'
+        return response
     project_name = SITE_CONFIG['project_name']
     url = f"https://storage.googleapis.com/ok-project-assets/{project_name}/{filename}"
     if request.query_string:
